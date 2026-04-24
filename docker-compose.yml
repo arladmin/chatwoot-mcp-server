@@ -1,0 +1,21 @@
+services:
+  chatwoot-mcp:
+    build: .
+    image: chatwoot-mcp-server:local
+    container_name: chatwoot-mcp-server
+    restart: unless-stopped
+    environment:
+      CHATWOOT_URL: ${CHATWOOT_URL}
+      CHATWOOT_API_TOKEN: ${CHATWOOT_API_TOKEN}
+      CHATWOOT_ACCOUNT_ID: ${CHATWOOT_ACCOUNT_ID}
+      PORT: 3000
+      ALLOWED_CIDRS: ${ALLOWED_CIDRS}
+      MCP_SHARED_SECRET: ${MCP_SHARED_SECRET}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    ports:
+      - "127.0.0.1:3000:3000"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/healthz"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
